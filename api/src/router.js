@@ -1,0 +1,9 @@
+//---------------------------------------------------
+import AuthenticationApi from './apis/AuthenticationApi.js'
+import DatabaseApi from './apis/DatabaseApi.js';
+
+//---------------------------------------------------  routes
+export function initializeRoutes(app, router) {
+  app.use('/api', AuthenticationApi.init(router));
+  app.use('/api', DatabaseApi.init(router));
+}

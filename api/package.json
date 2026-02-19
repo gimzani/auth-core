@@ -1,0 +1,27 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "npm run dev",
+    "serve": "node --env-file=.env.dev index.js",
+    "dev": "nodemon --env-file=.env.dev index.js",
+    "qa": "node --env-file=.env.dev index.js",
+    "mobile": "node --env-file=.env.mobile index.js --mode mobile --host 192.168.0.230",
+    "prod": "node index.js --env-file=.env.prod --mode prod",
+    "test": "node --env-file=.env.dev test.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "base-64": "^1.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.16.3",
+    "utf8": "^3.0.0"
+  }
+}
