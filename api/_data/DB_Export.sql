@@ -23,7 +23,7 @@ USE `authcore` ;
 CREATE TABLE IF NOT EXISTS `authcore`.`useraccount` (
   `userAccountId` INT NOT NULL AUTO_INCREMENT,
   `code` VARCHAR(16) NOT NULL,
-  `username` VARCHAR(64) NOT NULL,
+  `emailAddress` VARCHAR(128) NOT NULL,
   `password` VARCHAR(256) NOT NULL,
   `permissions` VARCHAR(256) NOT NULL,
   `dateCreated` DATETIME NOT NULL DEFAULT now(),
