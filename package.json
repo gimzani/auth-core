@@ -2,5 +2,5 @@
   "name": "auth-core",
   "version": "1.0.0",
   "private": true,
-  "workspaces": ["app", "api", "models"]
+  "workspaces": ["app", "api", "models", "packages/*"]
 }

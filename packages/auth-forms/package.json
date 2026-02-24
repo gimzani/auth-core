@@ -1,0 +1,19 @@
+{
+  "name": "@vue-library/auth-forms",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Benjamin Hall",
+  "license": "ISC",
+  "exports": {
+    "./ConfirmationCodeForm.vue": "./src/ConfirmationCodeForm.vue",
+    "./ForgotPasswordForm.vue": "./src/ForgotPasswordForm.vue",
+    "./LoginForm.vue": "./src/LoginForm.vue",
+    "./PermissionForm.vue": "./src/PermissionForm.vue",
+    "./RegistrationForm.vue": "./src/RegistrationForm.vue",
+    "./RoleForm.vue": "./src/RoleForm.vue"
+  },
+  "dependencies": {
+    "@regle/core": "^1.19.7",
+    "@regle/rules": "^1.19.7"
+  }
+}

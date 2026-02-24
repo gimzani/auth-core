@@ -25,5 +25,5 @@ INSERT INTO `authcore`.`useraccount`
 -- INITIALIZE ADMIN userprofile
 -- -----------------------------------------------------
 INSERT INTO `authcore`.`userprofile`
- (userAccountId, firstName, lastName)
- VALUES (LAST_INSERT_ID(), 'FIRSTNAME', 'LASTNAME');
+ (userAccountId, firstName, lastName, isDefault)
+ VALUES (LAST_INSERT_ID(), 'FIRSTNAME', 'LASTNAME', 1);

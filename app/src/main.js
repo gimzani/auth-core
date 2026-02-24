@@ -6,6 +6,7 @@ import router from './ui/router.js'
 import App from './App.vue'
 //---------------------------------------
 import './styles/main.scss'
+import "toastify-js/src/toastify.css";
 //---------------------------------------
 const app = createApp(App);
 app.use(RegleVuePlugin);

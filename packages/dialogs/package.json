@@ -1,0 +1,16 @@
+{
+  "name": "@vue-library/dialogs",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Benjamin Hall",
+  "license": "ISC",
+  "exports": {
+    "./Modal.vue": "./src/Modal.vue",
+    "./useDialog.js": "./src/useDialog.js",
+    "./useToasts.js": "./src/useToasts.js"
+  },
+  "dependencies": {
+    "sweetalert": "^2.1.2",
+    "toastify-js": "^1.12.0"
+  }
+}

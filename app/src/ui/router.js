@@ -5,13 +5,15 @@ import { createRouter, createWebHistory } from 'vue-router';
 import HomePage from '/src/ui/pages/HomePage.vue'
 import AppSetupPage from '/src/ui/pages/AppSetupPage.vue'
 import AuthenticationPage from '/src/ui/pages/AuthenticationPage.vue'
+import DashboardPage from '/src/ui/pages/DashboardPage.vue'
 import FourOhFourPage from '/src/ui/pages/FourOhFourPage.vue'
 //-----------------------------------------------------------------------
 const appRoutes = [
-  { path: '/', redirect: '/setup' },
+  { path: '/', redirect: '/auth' },
   { path: '/home', name: 'HomePage', component: HomePage },
-  { path: '/setup', name: 'AppSetupPage', component: AppSetupPage },
   { path: '/auth', name: 'AuthenticationPage', component: AuthenticationPage },
+  { path: '/dashboard', name: 'DashboardPage', component: DashboardPage },
+  { path: '/setup', name: 'AppSetupPage', component: AppSetupPage },
   { path: '/404', name: 'FourOhFourPage', component: FourOhFourPage },
 ];
 //-----------------------------------------------------------------------
