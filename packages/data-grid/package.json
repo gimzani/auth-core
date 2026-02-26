@@ -1,0 +1,11 @@
+{
+  "name": "@vue-library/data-grid",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Benjamin Hall",
+  "license": "ISC",
+  "exports": {
+    "./DataGrid.vue": "./src/DataGrid.vue",
+    "./DataPager.vue": "./src/DataPager.vue"
+  }
+}

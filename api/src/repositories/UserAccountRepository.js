@@ -7,9 +7,9 @@ import { userInfoSelect, userInfoPlanSelect } from '../repositories/queries/User
 //----------------------------------------------------------------------
 //---------------------------------------------------
 export async function listUserAccounts() {
-  let sql = `call swiftfollowup.useraccounts_list()`;   // STORED PROCEDURE EXAMPLE
-  const [rows] = await db.query(sql);
-  return rows[0];  
+  //let sql = `call swiftfollowup.useraccounts_list()`;   // STORED PROCEDURE EXAMPLE
+  const [rows] = await db.query(userInfoSelect);
+  return rows;  
 }
 //---------------------------------------------------
 export async function listClientUserAccounts(organizationId) {

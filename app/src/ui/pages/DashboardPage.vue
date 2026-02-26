@@ -8,8 +8,10 @@ import { ref } from 'vue'
   <h1>        
     DASHBOARD
   </h1>
-  <div>    
-    <RouterLink :to="{name: 'AdminPage'}">User Management</RouterLink>
-  </div>
+  <ul> 
+    <li><RouterLink :to="{name: 'AdminPage'}">Admin</RouterLink></li>   
+    <li><RouterLink :to="{name: 'UserAccountManagerPage'}">User Management</RouterLink></li> 
+    
+  </ul>
 </div>
 </template>

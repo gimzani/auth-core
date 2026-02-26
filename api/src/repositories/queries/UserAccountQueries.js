@@ -10,9 +10,10 @@ select
   ua.loginCount,
   ua.lastLogin,
   ua.dateCreated,
-  ua.dateUpdated
+  ua.dateUpdated 
 FROM useraccounts as ua 
-INNER JOIN userprofiles as up on ua.userAccountId=up.userAccountId `;
+INNER JOIN userprofiles as up on ua.userAccountId=up.userAccountId 
+ORDER BY up.lastName DESC `;
 
 
 export const userInfoPlanSelect = `
@@ -32,6 +33,7 @@ select
     up.webAddress,
     up.mobileNumber,
     up.avatarUrl,
-    up.preferences
-  from useraccounts as ua 
-  inner join userprofiles as up on up.userAccountId = ua.userAccountId `;
+    up.preferences 
+FROM useraccounts as ua 
+INNER JOIN userprofiles as up on up.userAccountId = ua.userAccountId 
+ORDER BY up.lastName DESC `;

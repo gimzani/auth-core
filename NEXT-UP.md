@@ -3,11 +3,10 @@
 
 admin / user management
 
-chage password
+* new/edit user
+* change password
 
 
 ### Keep In mind
 
-* confirmation code input
-* email service
-* oAuth for future
+Modal is in packages/dialog

@@ -9,6 +9,7 @@ import AuthenticationKeyPage from '/src/ui/pages/AuthenticationKeyPage.vue'
 import ActivationPage from '/src/ui/pages/ActivationPage.vue'
 import DashboardPage from '/src/ui/pages/DashboardPage.vue'
 import AdminPage from '/src/ui/pages/AdminPage.vue'
+import UserAccountManagerPage from '/src/ui/pages/UserAccountManagerPage.vue'
 import FourOhFourPage from '/src/ui/pages/FourOhFourPage.vue'
 //-----------------------------------------------------------------------
 const appRoutes = [
@@ -17,6 +18,7 @@ const appRoutes = [
 
   { path: '/dashboard', name: 'DashboardPage', component: DashboardPage },
   { path: '/admin', name: 'AdminPage', component: AdminPage },
+  { path: '/user-accounts', name: 'UserAccountManagerPage', component: UserAccountManagerPage },
   { path: '/setup', name: 'AppSetupPage', component: AppSetupPage },
   { path: '/404', name: 'FourOhFourPage', component: FourOhFourPage },
 ];
