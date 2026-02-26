@@ -9,12 +9,10 @@ async function listConfirmationCodes(userAccountId) {
 //---------------------------------------------------
 async function createConfirmationCode(req) {
   let insertSql = `INSERT INTO confirmationcodes SET ?`;
-  let insertResult = await db.query(insertSql, req);
-  let confirmationCodeId = insertResult.insertId || (Array.isArray(insertResult) && insertResult[0] && insertResult[0].insertId);
-  if (!confirmationCodeId) return insertResult;
-  let selectSql = `SELECT * FROM confirmationcodes WHERE confirmationCodeId=?`;
-  let [createdConfirmationCode] = await db.query(selectSql, confirmationCodeId);
-  return createdConfirmationCode;
+  await db.query(insertSql, req);
+  let selectSql = `SELECT * FROM confirmationcodes WHERE code=?`;
+  let [createdConfirmationCode] = await db.query(selectSql, [req.code]);
+  return createdConfirmationCode[0];
 }
 //---------------------------------------------------
 async function readConfirmationCode(code) {

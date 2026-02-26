@@ -5,6 +5,11 @@ import { ref } from 'vue'
 </script>
 <template>
 <div>
-DASHBOARD
+  <h1>        
+    DASHBOARD
+  </h1>
+  <div>    
+    <RouterLink :to="{name: 'AdminPage'}">User Management</RouterLink>
+  </div>
 </div>
 </template>

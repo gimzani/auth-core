@@ -1,8 +1,10 @@
 <script setup>
 //-----------------------------------------------------------------------
 import { ref } from 'vue'
-import { useRouter, useRoute } from 'vue-router';
+import { useRouter } from 'vue-router';
 import { useToasts } from '@vue-library/dialogs/useToasts.js'
+//-----------------------------------------------------------------------
+import api from 'src/code/app/serverApis.js'
 //-----------------------------------------------------------------------
 import LoginForm from '@vue-library/auth-forms/LoginForm.vue';
 import RegistrationForm from '@vue-library/auth-forms/RegistrationForm.vue';
@@ -11,7 +13,6 @@ import ForgotPasswordForm from '@vue-library/auth-forms/ForgotPasswordForm.vue';
 const LOGIN_ROUTE_NAME = "DashboardPage";
 //-----------------------------------------------------------------------
 const router = useRouter();
-const route = useRoute();
 const toasts = useToasts();
 //-----------------------------------------------------------------------
 const allowRegistration = import.meta.env.VITE_ALLOW_REGISTRATION.toLowerCase()==='true' ? true : false;
@@ -22,8 +23,7 @@ const viewForm = ref('login');
 const showAll = ref(false);
 //-----------------------------------------------------------------------
 async function login(evt) {
-  console.log(evt);
-  const res = { success: true }
+  const res = await api.app.login(evt);
   if(res.success) {
     router.push({name: LOGIN_ROUTE_NAME});
   } else {
@@ -33,7 +33,7 @@ async function login(evt) {
 //-----------------------------------------------------------------------
 async function register(evt) {
   console.log(evt);
-  const res = { success: true }
+  const res = await api.app.register(evt);
   if(res.success) {
     viewForm.value='registration-success';
   } else {
@@ -42,8 +42,7 @@ async function register(evt) {
 }
 //-----------------------------------------------------------------------
 async function recover(evt) {
-  console.log(evt);
-  const res = { success: true }
+  const res = await api.app.recovery(evt);
   if(res.success) {
     viewForm.value='recovery-sent';
   } else {

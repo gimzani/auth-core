@@ -3,8 +3,6 @@ import mysql2 from 'mysql2'
 import AppResult from '@models/models/AppResult'
 import dbGen from '../services/dbGen.js';
 //----------------------------------------------------------------------
-const DB_DATABASE = process.env.DB_DATABASE;
-//----------------------------------------------------------------------
 export default {
   init(router) {
     //------------------------------------------------------------------
@@ -21,9 +19,9 @@ export default {
         connection.connect((err) => {
           if (err) {
             if (err.code === 'ER_BAD_DB_ERROR') {
-              result.setFailure(`Database ${process.env.DB_DATABASE}, does not exist.`);
+              result.setFailure(`Database ${process.env.DB_DATABASE}, does not exist.`, { code: 100 });
             } else {
-              result.setFailure('Connection error:', err);
+              result.setFailure('Connection error:', { code: 500, error: err });
             }            
           } else {
             result.setSuccess('Connected successfully.');
@@ -31,7 +29,7 @@ export default {
           res.status(200).json(result);
         });
       } catch(error) {
-        result.setFailure(error.message);
+        result.setFailure(error.message, { code: 500, error: error });
         res.status(500).json(result);
       } 
     });

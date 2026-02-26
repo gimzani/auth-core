@@ -10,7 +10,8 @@
     "./LoginForm.vue": "./src/LoginForm.vue",
     "./PermissionForm.vue": "./src/PermissionForm.vue",
     "./RegistrationForm.vue": "./src/RegistrationForm.vue",
-    "./RoleForm.vue": "./src/RoleForm.vue"
+    "./RoleForm.vue": "./src/RoleForm.vue",
+    "./SetPasswordForm.vue": "./src/SetPasswordForm.vue"
   },
   "dependencies": {
     "@regle/core": "^1.19.7",

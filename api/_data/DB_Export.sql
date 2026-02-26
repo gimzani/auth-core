@@ -18,36 +18,41 @@ CREATE SCHEMA IF NOT EXISTS `authcore` DEFAULT CHARACTER SET utf8mb4 COLLATE utf
 USE `authcore` ;
 
 -- -----------------------------------------------------
--- Table `authcore`.`useraccount`
+-- Table `authcore`.`useraccounts`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `authcore`.`useraccount` (
+CREATE TABLE IF NOT EXISTS `authcore`.`useraccounts` (
   `userAccountId` INT NOT NULL AUTO_INCREMENT,
-  `code` VARCHAR(16) NOT NULL,
+  `userAccountCode` VARCHAR(16) NOT NULL,
   `emailAddress` VARCHAR(128) NOT NULL,
   `password` VARCHAR(256) NOT NULL,
   `permissions` VARCHAR(256) NOT NULL,
+  `lastLogin` DATETIME NULL DEFAULT NULL,
+  `loginCount` INT NOT NULL DEFAULT '0',
+  `isActive` TINYINT NOT NULL DEFAULT '0',  
+  `source` VARCHAR(45) NOT NULL DEFAULT 'email',
+  `oauthId` VARCHAR(128) NULL DEFAULT NULL,
   `dateCreated` DATETIME NOT NULL DEFAULT now(),
   `dateUpdated` DATETIME NOT NULL DEFAULT now(),
   PRIMARY KEY (`userAccountId`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci
-COMMENT = 'Root data object. Every person who is a part of Skye has a useraccount';
+COMMENT = 'Root data object. Every person with access has a useraccount';
 
 
 -- -----------------------------------------------------
--- Table `authcore`.`confirmationcode`
+-- Table `authcore`.`confirmationcodes`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `authcore`.`confirmationcode` (
+CREATE TABLE IF NOT EXISTS `authcore`.`confirmationcodes` (
   `userAccountId` INT NOT NULL,
-  `confirmationCode` VARCHAR(6) NOT NULL,
+  `code` VARCHAR(6) NOT NULL,
   `expires` DATETIME NOT NULL,
-  PRIMARY KEY (`confirmationCode`),
-  UNIQUE INDEX `idx_confirmationCode_confirmationCode` (`confirmationCode` ASC) VISIBLE,
+  PRIMARY KEY (`code`),
+  UNIQUE INDEX `idx_confirmationCode_code` (`code` ASC) VISIBLE,
   INDEX `idx_confirmationCode_userAccountId` (`userAccountId` ASC) VISIBLE,
   CONSTRAINT `fk_useraccount_confirmationCode`
     FOREIGN KEY (`userAccountId`)
-    REFERENCES `authcore`.`useraccount` (`userAccountId`)
+    REFERENCES `authcore`.`useraccounts` (`userAccountId`)
     ON DELETE CASCADE)
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
@@ -56,9 +61,9 @@ COMMENT = 'Any change made to userdata must have authorization - these keys give
 
 
 -- -----------------------------------------------------
--- Table `authcore`.`permission`
+-- Table `authcore`.`permissions`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `authcore`.`permission` (
+CREATE TABLE IF NOT EXISTS `authcore`.`permissions` (
   `permissionName` VARCHAR(64) NOT NULL,
   `permissionLabel` VARCHAR(64) NOT NULL,
   PRIMARY KEY (`permissionName`),
@@ -88,9 +93,9 @@ COMMENT = '(settings, dropdowns, enums, selections, etc.)';
 
 
 -- -----------------------------------------------------
--- Table `authcore`.`userprofile`
+-- Table `authcore`.`userprofiles`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `authcore`.`userprofile` (
+CREATE TABLE IF NOT EXISTS `authcore`.`userprofiles` (
   `userAccountId` INT NOT NULL,
   `title` VARCHAR(32) NULL DEFAULT NULL,
   `firstName` VARCHAR(64) NOT NULL,
@@ -100,6 +105,10 @@ CREATE TABLE IF NOT EXISTS `authcore`.`userprofile` (
   `dateOfBirth` DATETIME NULL DEFAULT NULL,
   `sex` CHAR(1) NULL DEFAULT NULL,
   `ethnicity` VARCHAR(16) NULL DEFAULT NULL,
+  `company` VARCHAR(128) NULL DEFAULT NULL,
+  `jobTitle` VARCHAR(128) NULL DEFAULT NULL,
+  `webAddress` VARCHAR(256) NULL DEFAULT NULL,
+  `mobileNumber` VARCHAR(16) NULL DEFAULT NULL,
   `avatarUrl` VARCHAR(256) NULL DEFAULT NULL,
   `preferences` JSON NULL DEFAULT NULL,
   `isDefault` TINYINT NOT NULL DEFAULT '0',
@@ -107,7 +116,7 @@ CREATE TABLE IF NOT EXISTS `authcore`.`userprofile` (
   UNIQUE INDEX `idx_userprofile_userAccountId` (`userAccountId` ASC) VISIBLE,
   CONSTRAINT `fk_useraccount_to_userprofile`
     FOREIGN KEY (`userAccountId`)
-    REFERENCES `authcore`.`useraccount` (`userAccountId`))
+    REFERENCES `authcore`.`useraccounts` (`userAccountId`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci

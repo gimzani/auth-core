@@ -39,7 +39,7 @@ export default {
           })
           .json(result);
         } else {
-          result.setFailure('Could not find user with given credentials.');
+          result.setFailure('Could not find user with given credentials. Make sure you are registered and confirmed.');
           res.status(401).json(result);
         }
       } catch(error) {
